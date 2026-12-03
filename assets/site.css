@@ -220,7 +220,7 @@ footer{background:#111;padding:36px clamp(20px,4vw,48px);display:flex;justify-co
 /* phone dropdowns (built by app.js from the chips) — hidden on desktop */
 .fsel{display:none}
 @media(max-width:620px){
-  .filterset{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:14px}
+  .filterset{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:18px 20px;margin-left:-20px;margin-right:-20px;margin-bottom:0;border:0}
   .filterrow{display:block;padding:0;border:0}
   .filterrow:first-child:nth-last-child(4){grid-column:1/-1}
   .filterlabel{display:block;flex:none;padding:0 0 5px;font-size:9px}
