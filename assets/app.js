@@ -285,6 +285,8 @@
         if (!t) return;
         e.preventDefault();
         openPlan(t.dataset);
+        // "Book a viewing" on a card goes straight to the booking form
+        if (e.target.closest(".fp-cta")) $("#planBook").click();
       });
       // ---- full-screen zoom viewer for the drawing ----
       var planWrap = $("#planImg").parentElement;
