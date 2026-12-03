@@ -165,10 +165,29 @@
     }
 
     rows.forEach(function (row) {
-      $$(".chip", row.el).forEach(function (chip) {
+      var chips = $$(".chip", row.el);
+
+      // On phones the chips are hidden and this dropdown is shown instead.
+      // Picking an option just clicks the matching chip, so both stay in step.
+      var sel = document.createElement("select");
+      sel.className = "fsel";
+      var label = row.el.parentNode.querySelector(".filterlabel");
+      sel.setAttribute("aria-label", label ? label.textContent : row.key);
+      chips.forEach(function (c, i) {
+        var o = document.createElement("option");
+        o.value = i;
+        o.textContent = c.textContent;
+        if (c.getAttribute("aria-pressed") === "true") o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () { chips[sel.selectedIndex].click(); });
+      row.el.parentNode.insertBefore(sel, row.el.nextSibling);
+
+      chips.forEach(function (chip, i) {
         chip.addEventListener("click", function () {
-          $$(".chip", row.el).forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
           chip.setAttribute("aria-pressed", "true");
+          sel.selectedIndex = i;
           state[row.key] = row.read(chip);
           apply();
         });
