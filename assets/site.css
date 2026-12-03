@@ -558,3 +558,14 @@ footer{background:#111;padding:36px clamp(20px,4vw,48px);display:flex;justify-co
 .fp .fp-cta::after{content:""}
 .fp:hover .fp-cta{background:var(--ink);color:var(--gold-light)}
 @media(max-width:620px){.fp .fp-cta{margin:16px 20px 22px;padding:16px 12px;font-size:11.5px}}
+
+/* desktop/tablet: filter box and floor plan cards run edge to edge of the
+   screen (no dead space at the sides). Content inside the filter box stays
+   lined up with the page heading. */
+html{overflow-x:clip}
+@media(min-width:621px){
+  .filterset,.fp-grid{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+  .filterset{border:0;margin-bottom:0;
+    padding:22px max(clamp(20px,4vw,48px),calc(50vw - var(--maxw)/2 + clamp(20px,4vw,48px)))}
+  .fp-grid{border-left:0}
+}
