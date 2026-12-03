@@ -401,6 +401,17 @@ footer{background:#111;padding:36px clamp(20px,4vw,48px);display:flex;justify-co
    eats width, so the thumbnail needs the extra room */
 .fp-grid{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
 .fp-img{padding:10px}
+/* cards are <button>s: stop iPhone Safari turning the plan names blue */
+.fp{color:var(--ink)}
+/* phones: floor plan cards run edge to edge and the drawing keeps its own
+   shape (no fixed letterbox), so it is as big as the screen allows */
+@media(max-width:620px){
+  .fp-grid{margin-left:-20px;margin-right:-20px;border-left:0}
+  .fp{border-right:0 !important}
+  .fp-img,.fp-img:not(.fp-img--none){aspect-ratio:auto;height:auto;padding:8px 10px}
+  .fp:hover .fp-img{transform:none}
+  .fp-name,.fp-spec,.fp-price,.fp-cta,.fp-area{padding-left:20px;padding-right:20px}
+}
 
 /* breathing room between the fact list and the photo wall was excessive */
 .gal{padding-top:clamp(36px,4.5vw,56px)}
