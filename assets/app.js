@@ -286,6 +286,49 @@
         e.preventDefault();
         openPlan(t.dataset);
       });
+      // ---- full-screen zoom viewer for the drawing ----
+      var planWrap = $("#planImg").parentElement;
+      var hint = document.createElement("span");
+      hint.className = "plan-zoomhint";
+      hint.textContent = "Tap to enlarge";
+      planWrap.appendChild(hint);
+
+      var zv = document.createElement("div");
+      zv.className = "zv";
+      zv.innerHTML = '<button class="zv-close" aria-label="Close">&times;</button>' +
+                     '<img alt=""><span class="zv-hint">Tap to zoom in</span>';
+      document.body.appendChild(zv);
+      var zImg = zv.querySelector("img"), zHint = zv.querySelector(".zv-hint");
+
+      function closeZoom() { zv.classList.remove("open", "zoomed"); }
+      planWrap.addEventListener("click", function () {
+        var src = $("#planImg").getAttribute("src");
+        if (!src) return;
+        zImg.src = src;
+        zImg.alt = $("#planImg").alt;
+        zHint.textContent = "Tap to zoom in";
+        zv.classList.remove("zoomed");
+        zv.classList.add("open");
+        zv.scrollTop = zv.scrollLeft = 0;
+      });
+      zImg.addEventListener("click", function (e) {
+        var r = zImg.getBoundingClientRect();
+        var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        var zoom = !zv.classList.contains("zoomed");
+        zv.classList.toggle("zoomed", zoom);
+        zHint.textContent = zoom ? "Drag to move · tap to zoom out" : "Tap to zoom in";
+        if (zoom) {   // keep the spot that was tapped under the finger
+          zv.scrollLeft = fx * zImg.offsetWidth - e.clientX;
+          zv.scrollTop  = fy * zImg.offsetHeight - e.clientY;
+        } else {
+          zv.scrollTop = zv.scrollLeft = 0;
+        }
+      });
+      zv.querySelector(".zv-close").addEventListener("click", closeZoom);
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && zv.classList.contains("open")) { closeZoom(); e.stopPropagation(); }
+      }, true);
+
       $("#planClose").addEventListener("click", closePlan);
       pm.addEventListener("click", function (e) { if (e.target === pm) closePlan(); });
       document.addEventListener("keydown", function (e) {
